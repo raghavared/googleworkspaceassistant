@@ -1,0 +1,130 @@
+{
+  "sample_queries": [
+    {
+      "id": 1,
+      "category": "single_service",
+      "query": "What's on my calendar next week?",
+      "expected_services": ["gcal"],
+      "expected_intent": "check_calendar",
+      "expected_steps": ["search_events"],
+      "expected_output": "List of calendar events for next week with titles, times, and attendees"
+    },
+    {
+      "id": 2,
+      "category": "single_service",
+      "query": "Find emails from sarah@company.com about the budget",
+      "expected_services": ["gmail"],
+      "expected_intent": "find_emails",
+      "expected_steps": ["search_emails"],
+      "expected_output": "List of emails from sarah@company.com containing 'budget' in subject or body"
+    },
+    {
+      "id": 3,
+      "category": "single_service",
+      "query": "Show me PDFs in Drive from last month",
+      "expected_services": ["drive"],
+      "expected_intent": "find_files",
+      "expected_steps": ["search_files"],
+      "expected_output": "List of PDF files modified in the last 30 days with names and links"
+    },
+    {
+      "id": 4,
+      "category": "multi_service",
+      "query": "Cancel my Turkish Airlines flight",
+      "expected_services": ["gmail", "gcal"],
+      "expected_intent": "cancel_flight",
+      "expected_steps": ["search_emails", "search_events", "draft_email"],
+      "expected_output": "Found booking email (TK1234), calendar event for the flight, and drafted cancellation email to support@turkishairlines.com"
+    },
+    {
+      "id": 5,
+      "category": "multi_service",
+      "query": "Prepare for tomorrow's meeting with Acme Corp",
+      "expected_services": ["gcal", "gmail", "drive"],
+      "expected_intent": "prepare_for_meeting",
+      "expected_steps": ["search_events", "search_emails", "search_files"],
+      "expected_output": "Calendar event details, recent email exchanges with Acme Corp contacts, and relevant shared documents"
+    },
+    {
+      "id": 6,
+      "category": "multi_service",
+      "query": "Find events next week that conflict with my out-of-office doc",
+      "expected_services": ["gcal", "drive"],
+      "expected_intent": "find_conflicts",
+      "expected_steps": ["search_events", "search_files"],
+      "expected_output": "List of next week's events compared against OOO document, highlighting conflicts"
+    },
+    {
+      "id": 7,
+      "category": "single_service",
+      "query": "What's on my calendar next week where john@company.com is invited?",
+      "expected_services": ["gcal"],
+      "expected_intent": "check_calendar_filtered",
+      "expected_steps": ["search_events"],
+      "expected_output": "Filtered list of next week's events where john@company.com is an attendee"
+    },
+    {
+      "id": 8,
+      "category": "hard_case",
+      "query": "Move the meeting with John",
+      "expected_services": ["gcal"],
+      "expected_intent": "move_meeting",
+      "expected_output": "Ambiguity detected: Which John? Which meeting? When should it be moved to?",
+      "is_ambiguous": true,
+      "expected_clarification": "Which John are you referring to? And which meeting? When would you like to reschedule it to?"
+    },
+    {
+      "id": 9,
+      "category": "hard_case",
+      "query": "That email about the proposal",
+      "expected_services": ["gmail"],
+      "expected_intent": "find_email",
+      "expected_output": "Requires conversation context. If previous context mentions a proposal, searches for that specific email.",
+      "requires_context": true
+    },
+    {
+      "id": 10,
+      "category": "hard_case",
+      "query": "Next Tuesday",
+      "expected_services": ["gcal"],
+      "expected_intent": "check_calendar",
+      "expected_output": "Events for next Tuesday, correctly resolving 'next Tuesday' relative to current date and timezone",
+      "temporal_reasoning": true
+    },
+    {
+      "id": 11,
+      "category": "single_service",
+      "query": "Draft an email to hr@company.com about my vacation request for March 15-22",
+      "expected_services": ["gmail"],
+      "expected_intent": "draft_email",
+      "expected_steps": ["draft_email"],
+      "expected_output": "Created draft email to hr@company.com with subject about vacation request, body mentioning March 15-22 dates"
+    },
+    {
+      "id": 12,
+      "category": "multi_service",
+      "query": "Share the Q4 report with everyone in tomorrow's board meeting",
+      "expected_services": ["drive", "gcal"],
+      "expected_intent": "share_document_with_attendees",
+      "expected_steps": ["search_events", "search_files", "share_file"],
+      "expected_output": "Found Q4 report in Drive, identified board meeting attendees from Calendar, shared the file with each attendee"
+    },
+    {
+      "id": 13,
+      "category": "hard_case",
+      "query": "Delete all spam emails",
+      "expected_services": ["gmail"],
+      "expected_intent": "delete_spam",
+      "expected_output": "Confirmation prompt before bulk deletion. Lists number of emails in spam folder."
+    },
+    {
+      "id": 14,
+      "category": "single_service",
+      "query": "Create a meeting with alice@company.com and bob@company.com tomorrow at 2pm for 1 hour",
+      "expected_services": ["gcal"],
+      "expected_intent": "create_event",
+      "expected_steps": ["create_event"],
+      "expected_output": "Created calendar event for tomorrow 2-3 PM with alice and bob as attendees"
+    }
+  ]
+}
